@@ -1,0 +1,62 @@
+
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= title
+        link(rel="stylesheet", href="/css/style.css")
+
+    body
+        header.header
+            h1 HouseMate
+            nav
+                a(href="/") Home
+                a(href="/housemates") Browse Housemates
+
+        main.container
+            h2 Browse Student Housemates
+            p.subtitle Find students who match your accommodation preferences.
+
+            if housemates.length > 0
+                .housemate-grid
+                    each student in housemates
+                        .housemate-card
+                            h3= student.full_name
+
+                            p
+                                strong University:
+                                |  #{student.university}
+
+                            p
+                                strong Course:
+                                |  #{student.course}
+
+                            p
+                                strong Age:
+                                |  #{student.age || 'Not specified'}
+
+                            p
+                                strong Location:
+                                |  #{student.location}
+
+                            p
+                                strong Monthly Budget:
+                                |  £#{student.monthly_budget}
+
+                            p
+                                strong Move-in information:
+                                |  #{student.bio || 'No bio available'}
+
+                            h4 Lifestyle Preferences
+
+                            p Cleanliness: #{student.cleanliness || 'Not specified'}
+                            p Noise Level: #{student.noise_level || 'Not specified'}
+                            p Smoking: #{student.smoking || 'Not specified'}
+                            p Pets: #{student.pets || 'Not specified'}
+                            p Social Habits: #{student.social_habits || 'Not specified'}
+            else
+                p No housemates found in the database.
+
+        footer
+            p HouseMate - Student Accommodation Matching
