@@ -117,3 +117,82 @@ footer {
         padding: 12px;
     }
 }
+
+/* Sprint 4 - Registration and Edit Forms */
+
+.housemate-form {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+}
+
+.housemate-form h3 {
+    color: #603d91;
+    margin: 25px 0 15px;
+}
+
+.housemate-form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+.housemate-form input,
+.housemate-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.housemate-form input:focus,
+.housemate-form textarea:focus {
+    outline: none;
+    border-color: #7451b5;
+}
+
+.housemate-form .button {
+    border: none;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+    align-items: center;
+}
+
+.delete-button {
+    background: #c0392b;
+    color: white;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: #922b21;
+}
+
+.error-message {
+    color: #c0392b;
+    background: #fce4e4;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px 0;
+}
+
+.cancel-link {
+    display: inline-block;
+    margin: 20px;
+    color: #603d91;
+}
+

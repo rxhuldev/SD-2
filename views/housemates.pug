@@ -18,6 +18,7 @@ html(lang="en")
             h2 Browse Student Housemates
             p.subtitle Find students who match your accommodation preferences.
 
+            a.button(href="/housemates/new") + Register New Housemate
             if housemates.length > 0
                 .housemate-grid
                     each student in housemates
@@ -44,12 +45,29 @@ html(lang="en")
                                 strong Monthly Budget:
                                 |  £#{student.monthly_budget}
 
-                            p
-                                strong Move-in information:
-                                |  #{student.bio || 'No bio available'}
-
+   
                             h4 Lifestyle Preferences
+                            p
+                                strong Cleanliness:
+                                |  #{student.cleanliness || 'Not specified'}
+                            p
+                                strong Noise Level:
+                                |  #{student.noise_level || 'Not specified'}
+                            p
+                                strong Smoking:
+                                |  #{student.smoking || 'Not specified'}
+                            p
+                                strong Pets:
+                                |  #{student.pets || 'Not specified'}
+                            p
+                                strong Social Habits:
+                                |  #{student.social_habits || 'Not specified'}
 
+                            .card-actions
+                                a.button(href=`/housemates/${student.user_id}/edit`) Edit Profile
+
+                                form(action=`/housemates/${student.user_id}/delete`, method="POST", onsubmit="return confirm('Are you sure you want to delete this housemate?');")
+                                    button.delete-button(type="submit") Delete Profile
                             p Cleanliness: #{student.cleanliness || 'Not specified'}
                             p Noise Level: #{student.noise_level || 'Not specified'}
                             p Smoking: #{student.smoking || 'Not specified'}

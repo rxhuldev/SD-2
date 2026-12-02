@@ -1,0 +1,83 @@
+
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= title
+        link(rel="stylesheet", href="/css/style.css")
+
+    body
+        header
+            h1 HouseMate
+            nav
+                a(href="/") Home
+                a(href="/housemates") Browse Housemates
+
+        main.container
+            h2= title
+            p.subtitle Enter your student details and lifestyle preferences.
+
+            if error
+                p.error-message= error
+
+            form.housemate-form(action=formAction, method="POST")
+
+                h3 Personal Information
+
+                label(for="full_name") Full Name *
+                input#full_name(type="text", name="full_name", value=housemate.full_name || '', required)
+
+                label(for="email") Email *
+                input#email(type="email", name="email", value=housemate.email || '', required)
+
+                if !isEdit
+                    label(for="password") Password *
+                    input#password(type="password", name="password", minlength="8", required)
+
+                h3 Student Information
+
+                label(for="university") University *
+                input#university(type="text", name="university", value=housemate.university || '', required)
+
+                label(for="course") Course
+                input#course(type="text", name="course", value=housemate.course || '')
+
+                label(for="age") Age
+                input#age(type="number", name="age", value=housemate.age || '', min="16")
+
+                label(for="gender") Gender
+                input#gender(type="text", name="gender", value=housemate.gender || '')
+
+                label(for="location") Preferred Location *
+                input#location(type="text", name="location", value=housemate.location || '', required)
+
+                label(for="monthly_budget") Monthly Budget (£) *
+                input#monthly_budget(type="number", name="monthly_budget", value=housemate.monthly_budget || '', min="0", step="0.01", required)
+
+                label(for="bio") About Me
+                textarea#bio(name="bio", rows="4")= housemate.bio || ''
+
+                h3 Lifestyle Preferences
+
+                label(for="cleanliness") Cleanliness
+                input#cleanliness(type="text", name="cleanliness", value=housemate.cleanliness || '')
+
+                label(for="noise_level") Noise Level
+                input#noise_level(type="text", name="noise_level", value=housemate.noise_level || '')
+
+                label(for="smoking") Smoking
+                input#smoking(type="text", name="smoking", value=housemate.smoking || '')
+
+                label(for="pets") Pets
+                input#pets(type="text", name="pets", value=housemate.pets || '')
+
+                label(for="social_habits") Social Habits
+                input#social_habits(type="text", name="social_habits", value=housemate.social_habits || '')
+
+                button.button(type="submit")= isEdit ? 'Update Profile' : 'Register Housemate'
+
+                a.cancel-link(href="/housemates") Cancel
+
+        footer
+            p HouseMate - Student Accommodation Matching
